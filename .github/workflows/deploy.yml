@@ -17,7 +17,7 @@ jobs:
           echo "Testing CTFScript.py syntax..."
           python3 -m py_compile CTFScript.py
 
-      - name: 🧹 Remove Old Script on EC2
+      - name: Remove Old Script on EC2
         uses: appleboy/ssh-action@v1.0.0
         with:
           host: ${{ secrets.EC2_HOST }}
@@ -26,7 +26,7 @@ jobs:
           script: |
             if [ -f /home/ec2-user/ctftime-bot/CTFScript.py ]; then
               echo "Removing old CTFScript.py..."
-              rm /home/ec2-user/ctftime-bot/CTFScript.py
+              sudo rm /home/ec2-user/ctftime-bot/CTFScript.py
             fi
 
       - name: Upload New Script to EC2
@@ -38,7 +38,7 @@ jobs:
           source: "CTFScript.py"
           target: "/home/ec2-user/ctftime-bot/"
 
-      - name: 🪵 Log Deployment to ctftime.log
+      - name: Log Deployment to ctftime.log
         uses: appleboy/ssh-action@v1.0.0
         with:
           host: ${{ secrets.EC2_HOST }}
