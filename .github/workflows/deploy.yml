@@ -2,17 +2,34 @@ name: Deploy ctftime-bot to EC2
 
 on:
   push:
-    branches: [main]  
+    branches: [main]
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Code
+      - name: Checkout Repository
         uses: actions/checkout@v3
 
-      - name: Upload ctftime.py to EC2
+      - name: Test Python Script Locally
+        run: |
+          echo "Testing CTFScript.py syntax..."
+          python3 -m py_compile CTFScript.py
+
+      - name: 🧹 Remove Old Script on EC2
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ec2-user
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            if [ -f /home/ec2-user/ctftime-bot/CTFScript.py ]; then
+              echo "Removing old CTFScript.py..."
+              rm /home/ec2-user/ctftime-bot/CTFScript.py
+            fi
+
+      - name: Upload New Script to EC2
         uses: appleboy/scp-action@v0.1.4
         with:
           host: ${{ secrets.EC2_HOST }}
@@ -21,11 +38,11 @@ jobs:
           source: "CTFScript.py"
           target: "/home/ec2-user/ctftime-bot/"
 
-      - name: Append deploy log to ctftime.log
+      - name: 🪵 Log Deployment to ctftime.log
         uses: appleboy/ssh-action@v1.0.0
         with:
           host: ${{ secrets.EC2_HOST }}
           username: ec2-user
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
-            echo "[CI/CD] Updated from GitHub at $(date)" >> /home/ec2-user/ctftime-bot/ctftime.log
+            echo "[CI/CD] Deployment from GitHub successful at $(date)" >> /home/ec2-user/ctftime-bot/ctftime.log
