@@ -12,7 +12,7 @@ headers = {
 }
 
 # Microsoft Teams Webhook Bot URL (Replace with your actual webhook URL)
-TEAMS_WEBHOOK_URL = <Put your URL in string format at here>
+TEAMS_WEBHOOK_URL = "https://webhookbot.c-toss.com/api/bot/webhooks/87093ce2-bf94-4a22-b06d-ea284626902a"
 
 def convert_to_myt(utc_time):
     """Convert UTC time to Malaysia Time (MYT)."""
