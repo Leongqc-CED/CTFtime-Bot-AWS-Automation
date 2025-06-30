@@ -1,0 +1,84 @@
+name: Deploy ctftime-bot to EC2
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Upload script to EC2
+        uses: appleboy/scp-action@v0.1.4
+        with:
+          host: ${{ secrets.54.169.134.4 }}
+          username: ec2-user
+          key: ${{ secrets.-----BEGIN RSA PRIVATE KEY-----
+MIIEpAIBAAKCAQEA1kPcaODRcGbgbXNLQEnPJKMBWrRggnNAA55wlFzQWXH1UPX1
+PcMqXI1iZUUccAN/KRCqHO8C4DfgVH3wkoHJDOV/ubO3NbRocsKTOFNXIBwCK3bt
+TWkEd+P3M5i6WeyrlZqGm5z3f8G0aZCTkZXs2+D0flLK2GwkhATlLANQjY2QX/eN
+8dWvRvJFjJphfo9VQIopl1EuDL2ve3+HaBWXjlDwFbahaBwNkOwhYqb3DbVMwRdg
+3jRLfEn9f9ZfQ1/jL+xom9khBvfcUm+OfR4Gpqk32u64kTDPKs4I6qOrsGtekLgs
+pkMp86rFcQyoE8G2rMM41P+mb4M89IbtLlidVwIDAQABAoIBAAl31jWMObUN1rz/
+a0Pb/xtPWK/5aIpbLWj7h14G++336y84ry2bgjO0y7RN6YPJo8Tcx6efqDDgRzl0
+lzziH1BCk/JQzrfA0RzBHGBQznjMxAvHpZTWHyxtFm9hQFrY6nwh5/DYbtdmZ+KC
+UQMN7PmKZ0NtxSjrHnH3BWl8fALFOfka9PCVV0IeWlsBFPwr+kEIHgzBsPSGisOv
+YUZqsc1MDGjsBZ5NrAt0zVacW4uNpCB/BdazrSEDKruOjYFl8VLcWShcUyCSzbpR
+LqTOkMOEWXCfexbe2SvUGFnwZcXCcoz9ugxDBY2gJF7SuaLFz4U8nl9TTtJcV43K
+CyfI/gECgYEA6vMHYlbiXbxAGfh7zffjJBmMceVwYxfiBM4qHIshPGHwyS0AQb7m
+x/7oLL08lnr9V3xCFTB1rgZKyIgqGmuU+HNxaskPgxkYZ+7wM649L6qoFcKAoTVi
+q0uHWu5SjE4Ee5hK2rSl3OQYYFIQJlN3aNm1HOtiPXprmLLKJaVpTRECgYEA6XZn
+JleRCL/yINnTnatca2fXnGQcZfyueEUwNJrV7Y+SNgcVQ+AT051BaQeQX9+yVDIr
+AwpAZeLgd44wawj9l+zGTgaiad80d3jPLm7yu+1oppstaNSP54Zpq1SmAo2FRJx4
+A0VSLeM5HRR1ZPpUAHjgh8NHTCtEBl3iLTUe4+cCgYBG52T5FoNmCmPF8qlaNU8F
+G/i4fqd2IEUDcjxfNNWo5V3HOJ91N+lpvdHPfqSEPUWrW0KOJnu9MwTqk70xD/p7
+KEu4EElwJOiqpP80eYbZlcT4HCS5geTvEPIeTQH4ear8qa8dZZsQmH2Kw/k/t7y3
+lcwEmDyjlQhXos1CozKuIQKBgQCSTNWVDHjhv89O0NIw0wrmb7uI0J+PNcprqgfs
+Xz9CUJ8yZjvoPgqOqNQtqkTKH9eTtaCIlisG7ib2JM+os4ifZQxcJwIuUGaDm9xR
+X8uTAtJ63XGWaOYJE40yhahGn0LtXRREEHPQN705wPFUJx7u8NDbov8R92b4imrL
+I6fI7wKBgQC63uf+kTPWBY6v1K9PwbCNHcj9V8A94hT06V0hazYetZ4nU0QKfXzi
+58SrJOJNn907g0AEdX96vS94oK/u8CDlaKShlmN4IR1YVvVNdm61v+V2GzTYFCt/
+mNBQauVq3YQpQfpyfdmIlfO9f3lxwu3hToi53Q+ctRgWpEgZMbxwwg==
+-----END RSA PRIVATE KEY----- }}
+          source: "CTFScript.py"
+          target: "/home/ec2-user/ctftime-bot/"
+
+      - name: Append deploy log to ctftime.log
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ secrets.secrets.54.169.134.4 }}
+          username: ec2-user
+          key: ${{ secrets.-----BEGIN RSA PRIVATE KEY-----
+MIIEpAIBAAKCAQEA1kPcaODRcGbgbXNLQEnPJKMBWrRggnNAA55wlFzQWXH1UPX1
+PcMqXI1iZUUccAN/KRCqHO8C4DfgVH3wkoHJDOV/ubO3NbRocsKTOFNXIBwCK3bt
+TWkEd+P3M5i6WeyrlZqGm5z3f8G0aZCTkZXs2+D0flLK2GwkhATlLANQjY2QX/eN
+8dWvRvJFjJphfo9VQIopl1EuDL2ve3+HaBWXjlDwFbahaBwNkOwhYqb3DbVMwRdg
+3jRLfEn9f9ZfQ1/jL+xom9khBvfcUm+OfR4Gpqk32u64kTDPKs4I6qOrsGtekLgs
+pkMp86rFcQyoE8G2rMM41P+mb4M89IbtLlidVwIDAQABAoIBAAl31jWMObUN1rz/
+a0Pb/xtPWK/5aIpbLWj7h14G++336y84ry2bgjO0y7RN6YPJo8Tcx6efqDDgRzl0
+lzziH1BCk/JQzrfA0RzBHGBQznjMxAvHpZTWHyxtFm9hQFrY6nwh5/DYbtdmZ+KC
+UQMN7PmKZ0NtxSjrHnH3BWl8fALFOfka9PCVV0IeWlsBFPwr+kEIHgzBsPSGisOv
+YUZqsc1MDGjsBZ5NrAt0zVacW4uNpCB/BdazrSEDKruOjYFl8VLcWShcUyCSzbpR
+LqTOkMOEWXCfexbe2SvUGFnwZcXCcoz9ugxDBY2gJF7SuaLFz4U8nl9TTtJcV43K
+CyfI/gECgYEA6vMHYlbiXbxAGfh7zffjJBmMceVwYxfiBM4qHIshPGHwyS0AQb7m
+x/7oLL08lnr9V3xCFTB1rgZKyIgqGmuU+HNxaskPgxkYZ+7wM649L6qoFcKAoTVi
+q0uHWu5SjE4Ee5hK2rSl3OQYYFIQJlN3aNm1HOtiPXprmLLKJaVpTRECgYEA6XZn
+JleRCL/yINnTnatca2fXnGQcZfyueEUwNJrV7Y+SNgcVQ+AT051BaQeQX9+yVDIr
+AwpAZeLgd44wawj9l+zGTgaiad80d3jPLm7yu+1oppstaNSP54Zpq1SmAo2FRJx4
+A0VSLeM5HRR1ZPpUAHjgh8NHTCtEBl3iLTUe4+cCgYBG52T5FoNmCmPF8qlaNU8F
+G/i4fqd2IEUDcjxfNNWo5V3HOJ91N+lpvdHPfqSEPUWrW0KOJnu9MwTqk70xD/p7
+KEu4EElwJOiqpP80eYbZlcT4HCS5geTvEPIeTQH4ear8qa8dZZsQmH2Kw/k/t7y3
+lcwEmDyjlQhXos1CozKuIQKBgQCSTNWVDHjhv89O0NIw0wrmb7uI0J+PNcprqgfs
+Xz9CUJ8yZjvoPgqOqNQtqkTKH9eTtaCIlisG7ib2JM+os4ifZQxcJwIuUGaDm9xR
+X8uTAtJ63XGWaOYJE40yhahGn0LtXRREEHPQN705wPFUJx7u8NDbov8R92b4imrL
+I6fI7wKBgQC63uf+kTPWBY6v1K9PwbCNHcj9V8A94hT06V0hazYetZ4nU0QKfXzi
+58SrJOJNn907g0AEdX96vS94oK/u8CDlaKShlmN4IR1YVvVNdm61v+V2GzTYFCt/
+mNBQauVq3YQpQfpyfdmIlfO9f3lxwu3hToi53Q+ctRgWpEgZMbxwwg==
+-----END RSA PRIVATE KEY----- }}
+          script: |
+            echo "[CI/CD] Updated from GitHub at $(date)" >> /home/ec2-user/ctftime-bot/ctftime.log
+
